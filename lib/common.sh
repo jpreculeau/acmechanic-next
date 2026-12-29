@@ -1082,11 +1082,14 @@ choisir_tag() {
 	# Les deux appels skopeo sont lents (jusqu'a 30 s chacun). On les
 	# lance en parallele dans des fichiers temporaires, puis on lit les
 	# resultats : le temps total reste borne a ~30 s au lieu de ~60 s.
-	local f_p f_l
+	local f_p f_l p_p p_l
 	f_p="$(mktemp)"; f_l="$(mktemp)"
 	tag_date "$repo" "$tag_pointe" >"$f_p" 2>/dev/null &
+	p_p=$!
 	tag_date "$repo" latest >"$f_l" 2>/dev/null &
-	wait
+	p_l=$!
+	# Jamais `wait` seul : sous Bash 5.3, il attend aussi le watchdog du parent.
+	wait "$p_p" "$p_l"
 	date_pointe="$(cat "$f_p" 2>/dev/null)"
 	date_latest="$(cat "$f_l" 2>/dev/null)"
 	rm -f "$f_p" "$f_l"
