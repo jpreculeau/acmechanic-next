@@ -215,6 +215,7 @@ else
 	url="$(config_service "$service" url)"
 	# Canal regle : a transmettre au compose, commande de secours comprise.
 	canal="$(tr 'a-z-' 'A-Z_' <<<"$service")_CANAL"
+	[ "$service" != beszel-agent ] || canal=BESZEL_CANAL   # commun au hub et a l'agent
 	tag="$(tr 'a-z-' 'A-Z_' <<<"$conteneur")_TAG" avec_tag=""
 	if [[ "$canal$tag" =~ ^[A-Z_][A-Z0-9_]*$ && -n "${!canal:-}" ]]; then
 		export "$tag=${!canal}"

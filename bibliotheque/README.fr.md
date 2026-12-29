@@ -57,7 +57,7 @@ Tout se règle dans [`acmechanic.conf`](../docs/acmechanic.fr.md#configuration),
 
 `<NOM>` est le nom du service en majuscules, avec `_` pour `-` (`UPTIME_KUMA_URL`). Avec un canal de pointe (`edge`, `unstable`, `beta`…), c'est le plus récent du canal et de `latest` qui est retenu ; toute autre étiquette (`1`, `lts`…) est suivie telle quelle. Réglages propres à un service : `BESZEL_AGENT_PORT`.
 
-Sans sauvegarde complète, un service n'est pas mis à jour : si un fichier est illisible, le conteneur est relancé dans sa version actuelle et le passage signale un échec. Beaucoup d'images écrivent leurs données en root : réglez alors `<NOM>_SUDO=oui` (Forgejo : ses clés SSH). Les dossiers sauvegardés doivent être de vrais dossiers, pas des liens symboliques ; pour des données sur un autre disque, réglez `<NOM>_DONNEES` et le volume du compose.
+Sans sauvegarde complète, un service n'est pas mis à jour : si un fichier est illisible, le conteneur est relancé dans sa version actuelle et le passage signale un échec. Beaucoup d'images écrivent leurs données en root : réglez alors `<NOM>_SUDO=oui` (Forgejo : ses clés SSH). Les dossiers sauvegardés doivent être de vrais dossiers, pas des liens symboliques ; pour des données sur un autre disque, réglez `<NOM>_DONNEES` et les volumes du compose sur le dossier qui les contient (mêmes noms : `data/`, `config/`…).
 
 ### AdGuard Home
 

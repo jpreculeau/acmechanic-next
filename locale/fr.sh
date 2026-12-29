@@ -1,4 +1,4 @@
-# shellcheck shell=bash disable=SC2034
+# shellcheck shell=bash disable=SC2034,SC2154
 # locale/fr.sh - Catalogue de REFERENCE (francais). Toute nouvelle cle
 # s'ajoute ici d'abord, puis dans chaque autre catalogue.
 MSG=(

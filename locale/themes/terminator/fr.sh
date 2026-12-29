@@ -1,4 +1,4 @@
-# shellcheck shell=bash disable=SC2034
+# shellcheck shell=bash disable=SC2034,SC2154
 # Theme « terminator » (fr) : Terminator — T-800, Skynet.
 # Theme de fan : noms, repliques et marques citees appartiennent a
 # leurs ayants droit respectifs. Courtes citations en hommage, sans affiliation.

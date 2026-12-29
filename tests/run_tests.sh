@@ -134,7 +134,7 @@ for tc in "" "nice tar"; do
 done
 rm -rf "$TMP/backups/bk"
 mkdir -p "$TMP/lien"; ln -s "$BK/src/conf" "$TMP/lien/conf"; ln -s "$TMP/disque-absent" "$TMP/lien/casse"
-for v in conf casse; do
+for v in conf conf/ casse; do
 	out="$(BACKUP_ROOT="$TMP/backups" bash -c 'source "$ACMECHANIC_HOME/lib/common.sh"; source "$ACMECHANIC_HOME/lib/backup.sh"
 		creer_sauvegarde lien "$1" "$2" 2>&1; echo "rc=$?"; _aucune_donnee "$1" "$2" || echo presentes' _ "$TMP/lien" "$v")"
 	check "sauvegarde : lien symbolique ($v) => echec explique, aucune archive, pas pris pour vide" \

@@ -1,4 +1,4 @@
-# shellcheck shell=bash disable=SC2034
+# shellcheck shell=bash disable=SC2034,SC2154
 # Theme « matrix » (fr) : Matrix.
 # Theme de fan : noms, repliques et marques citees appartiennent a
 # Warner Bros.. Courtes citations en hommage, sans affiliation.

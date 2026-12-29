@@ -1,4 +1,4 @@
-# shellcheck shell=bash disable=SC2034
+# shellcheck shell=bash disable=SC2034,SC2154
 # Theme "starwars" (en): Star Wars — C-3PO talks, R2-D2 only beeps.
 # Statuses and sentences are C-3PO's; the "bruit_*" keys are R2-D2's
 # sound effects, never words. The two are never mixed.

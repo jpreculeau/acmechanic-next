@@ -1,4 +1,4 @@
-# shellcheck shell=bash disable=SC2034
+# shellcheck shell=bash disable=SC2034,SC2154
 # locale/en.sh - English catalogue. Same keys as locale/fr.sh (reference).
 # New language: copy this file to locale/<code>.sh and translate.
 MSG+=(

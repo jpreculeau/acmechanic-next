@@ -1,4 +1,4 @@
-# shellcheck shell=bash disable=SC2034
+# shellcheck shell=bash disable=SC2034,SC2154
 # Theme « enterprise » (en) : Star Trek — l'USS Enterprise.
 # Theme de fan : noms, repliques et marques citees appartiennent a
 # Paramount / CBS Studios. Courtes citations en hommage, sans affiliation.

@@ -42,9 +42,10 @@ creer_sauvegarde() {
 	# sinon tar echoue a mi-parcours et laisse une archive tronquee.
 	local presents=() absents=() el
 	for el in "${elements[@]}"; do
+		el="${el%/}"   # « conf/ » suivrait le lien
 		# tar garderait le lien, pas ce qu'il designe.
 		if [ -L "$source_dir/$el" ] || { [[ "${TAR_CMD:-}" == sudo* ]] && sudo -n test -L "$source_dir/$el"; }; then
-			err "%s est un lien : l'archive ne contiendrait que lui, pas les donnees. Remplacez-le par le vrai dossier, ou donnez celui-ci au compose et a <NOM>_DONNEES." "$source_dir/$el"
+			err "%s est un lien : l'archive ne contiendrait que lui, pas les donnees. Remplacez-le par le vrai dossier, ou reglez <NOM>_DONNEES et le compose sur le dossier qui contient le vrai (meme nom)." "$source_dir/$el"
 			return 1
 		fi
 		if donnee_existe "$source_dir/$el"; then

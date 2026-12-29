@@ -57,7 +57,7 @@ Everything is set in [`acmechanic.conf`](../docs/acmechanic.md#configuration), w
 
 `<NAME>` is the name of the service in capitals, with `_` for `-` (`UPTIME_KUMA_URL`). With a leading-edge channel (`edge`, `unstable`, `beta`…), the more recent of that channel and `latest` is used; any other tag (`1`, `lts`…) is followed as it is. Settings of a single service: `BESZEL_AGENT_PORT`.
 
-Without a complete backup, a service is not updated: if a file cannot be read, the container is started again in its current version and the run reports a failure. Many images write their data as root: set `<NAME>_SUDO=oui` for them (Forgejo: its SSH keys). The backed-up directories must be real directories, not symbolic links; for data on another disk, set `<NAME>_DONNEES` and the volume of the compose file.
+Without a complete backup, a service is not updated: if a file cannot be read, the container is started again in its current version and the run reports a failure. Many images write their data as root: set `<NAME>_SUDO=oui` for them (Forgejo: its SSH keys). The backed-up directories must be real directories, not symbolic links; for data on another disk, point `<NAME>_DONNEES` and the volumes of the compose file at the directory that contains them (same names: `data/`, `config/`…).
 
 ### AdGuard Home
 

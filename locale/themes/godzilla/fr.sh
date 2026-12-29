@@ -1,4 +1,4 @@
-# shellcheck shell=bash disable=SC2034
+# shellcheck shell=bash disable=SC2034,SC2154
 # Theme « godzilla » (fr) : Godzilla, le Roi des Monstres.
 # Theme de fan : noms, repliques et marques citees appartiennent a
 # Toho Co., Ltd.. Courtes citations en hommage, sans affiliation.

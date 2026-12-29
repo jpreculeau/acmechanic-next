@@ -1,4 +1,4 @@
-# shellcheck shell=bash disable=SC2034
+# shellcheck shell=bash disable=SC2034,SC2154
 # Theme « starwars » (fr) : Star Wars — Z-6PO parle, R2-D2 ne fait que des
 # bruitages. Les statuts et phrases sont de Z-6PO ; les « bruit_* » sont
 # les bips de R2-D2, jamais de paroles. On ne melange pas les deux.

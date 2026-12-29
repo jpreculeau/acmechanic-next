@@ -109,6 +109,7 @@ _config_type() {
 # Declarations des modules (voir l'en-tete) : lues une seule fois.
 _config_lire_marqueurs() {
 	local d f ligne marque noms type
+	# shellcheck disable=SC2153   # ACMECHANIC_HOME est pose par l'appelant
 	local -a fichiers=() extra=() dossiers=("${ACMECHANIC_HOME}/bibliotheque" "${SERVICES_DIR:-${ACMECHANIC_HOME}/services}")
 	[[ -z "$_CONFIG_MARQUEURS_LUS" ]] || return 0
 	_CONFIG_MARQUEURS_LUS=1
