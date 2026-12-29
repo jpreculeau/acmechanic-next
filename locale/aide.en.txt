@@ -1,0 +1,33 @@
+ACMECHANIC v@VERSION@ — the ACME mechanic for your home server
+
+USAGE
+    acmechanic [ACTION] [OPTIONS]
+
+ACTIONS (without an action: services, then system)
+    --services         services only
+    --systeme          system only
+    -n, --dry-run      show what would be done, without doing anything (= --liste)
+    --actions          offer the actions of the last run again
+    --themes           preview the display themes
+    --print-config     show the effective configuration and where each value comes from
+    --version          show the version
+    -h, --help, --aide show this help
+
+OPTIONS
+    -q, --quiet        errors, points of attention, verdict
+    -v, --verbose      line by line, with the details of each step
+    --no-color         no colour (or NO_COLOR=1)
+    --lang fr|en       display language
+    --format text|json readable summary, or a single JSON object on standard output
+    --config FILE      read this settings file (replaces the files below)
+
+EXIT CODES
+    0 all good, 1 error, 2 usage or configuration, 3 missing command,
+    4 already running, 5 at least one step failed, 129/130/143 interrupted
+
+Configuration (KEY=value, never sourced; environment variables win):
+    /etc/acmechanic/acmechanic.conf then ~/.config/acmechanic/acmechanic.conf
+    (template: acmechanic.conf.example; defaults: config.sh)
+Services      : every <name>/<name>.sh under services/ that sources lib/service.sh
+Library       : ready-made services in bibliotheque/ (link them into services/)
+Log           : ~/.local/state/acmechanic/acmechanic.log

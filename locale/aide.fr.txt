@@ -1,0 +1,33 @@
+ACMECHANIC v@VERSION@ — le mecano ACME de votre serveur maison
+
+UTILISATION
+    acmechanic [ACTION] [OPTIONS]
+
+ACTIONS (sans action : services, puis systeme)
+    --services         uniquement les services
+    --systeme          uniquement le systeme
+    -n, --dry-run      afficher ce qui serait fait, sans rien faire (= --liste)
+    --actions          reproposer les actions du dernier passage
+    --themes           apercu des themes d'affichage
+    --print-config     afficher la configuration effective et l'origine de chaque valeur
+    --version          afficher la version
+    -h, --help, --aide afficher cette aide
+
+OPTIONS
+    -q, --quiet        erreurs, points d'attention, verdict
+    -v, --verbose      ligne a ligne, avec le detail des etapes
+    --no-color         sans couleur (ou NO_COLOR=1)
+    --lang fr|en       langue de l'affichage
+    --format text|json bilan lisible, ou un objet JSON seul sur la sortie standard
+    --config FICHIER   lire ce fichier de reglages (remplace les fichiers ci-dessous)
+
+CODES DE SORTIE
+    0 tout va bien, 1 erreur, 2 usage ou configuration, 3 commande absente,
+    4 deja en cours, 5 au moins une etape en echec, 129/130/143 interrompu
+
+Configuration (CLE=valeur, jamais sourcee ; la variable d'environnement l'emporte) :
+    /etc/acmechanic/acmechanic.conf puis ~/.config/acmechanic/acmechanic.conf
+    (modele : acmechanic.conf.example ; defauts : config.sh)
+Services      : tout <nom>/<nom>.sh sous services/ qui source lib/service.sh
+Bibliotheque  : services prets a l'emploi dans bibliotheque/ (a lier dans services/)
+Journal       : ~/.local/state/acmechanic/acmechanic.log
